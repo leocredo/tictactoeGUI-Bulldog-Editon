@@ -21,5 +21,6 @@ public:
   char getLastMoveChar();
   bool checkWin();
   bool checkDraw();
+  void reset();
 };
 #endif

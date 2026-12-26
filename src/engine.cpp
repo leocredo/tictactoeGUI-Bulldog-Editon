@@ -1,4 +1,5 @@
 #include "engine.h"
+#include <array>
 
 // Game definitions
 void Game::switchCur() {
@@ -43,3 +44,8 @@ bool Game::checkDraw() {
   return true;
 }
 char Game::getCur() { return m_cur; }
+void Game::reset() {
+  m_grid = std::array<std::array<char, 3>, 3>{};
+  m_cur = 'X';
+  m_last_pos = Pos{};
+}

@@ -1,6 +1,7 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 #include "engine.h"
+#include <gtkmm/aspectframe.h>
 #include <gtkmm/box.h>
 #include <gtkmm/button.h>
 #include <gtkmm/grid.h>
@@ -18,17 +19,20 @@ private:
   std::array<std::array<Gtk::Button, 3>, 3> m_tiles; // play screen
   Gtk::Grid m_grid;
   Gtk::Label m_lbl_info;
-  Gtk::Button m_btn_back;
+  Gtk::Button m_btn_back, m_btn_again;
   Gtk::Box m_play_screen;
   Game m_game;
 
   void setupMenuScreen();
   void setupPlayScreen();
   void setupGrid();
+  void resetGame();
 
   void on_quit();
   void on_play();
   void on_clicked_tile(int y, int x);
+  void on_clicked_back();
+  void on_finished_game();
 
 public:
   MainWindow();
