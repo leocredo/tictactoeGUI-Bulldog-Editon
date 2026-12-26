@@ -49,9 +49,10 @@ void MainWindow::on_play() { m_stack.set_visible_child("play"); }
 
 void MainWindow::on_clicked_tile(int y, int x) {
   m_game.setMove(y, x);
-  m_tiles[y][x].set_label(std::string{m_game.getLastMoveChar()});
+  std::string mark{m_game.getCell(y, x)};
+  m_tiles[y][x].set_label(mark);
   if (m_game.checkWin()) {
-    m_lbl_info.set_text(std::string{m_game.getLastMoveChar()} + " Won!");
+    m_lbl_info.set_text(mark + " Won!");
   } else if (m_game.checkDraw()) {
     m_lbl_info.set_text("Draw!");
   }

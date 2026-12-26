@@ -1,4 +1,5 @@
 #ifndef MAINWINDOW_H
+#define MAINWINDOW_H
 #include "engine.h"
 #include <gtkmm/box.h>
 #include <gtkmm/button.h>
@@ -32,6 +33,4 @@ private:
 public:
   MainWindow();
 };
-
-#define MAINWINDOW_H
 #endif

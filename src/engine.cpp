@@ -1,14 +1,6 @@
 #include "engine.h"
 
-// Pos definitions
-Pos::Pos(int x, int y) : m_x{x}, m_y{y} {}
-int Pos::getX() { return m_x; }
-int Pos::getY() { return m_y; }
-void Pos::setX(int x) { m_x = x; }
-void Pos::setY(int y) { m_y = y; }
-
 // Game definitions
-Game::Game() : m_cur{'X'} {}
 void Game::switchCur() {
   if (m_cur == 'X') {
     m_cur = 'O';
@@ -23,10 +15,9 @@ void Game::setMove(int y, int x) {
   m_grid[y][x] = m_cur;
   switchCur();
 }
+char Game::getCell(int y, int x) { return m_grid[y][x]; }
 Pos Game::getLastMovePos() { return m_last_pos; }
-char Game::getLastMoveChar() {
-  return m_grid[m_last_pos.getY()][m_last_pos.getX()];
-}
+char Game::getLastMoveChar() { return m_grid[m_last_pos.y][m_last_pos.x]; }
 bool Game::checkWin() {
   for (int i{}; i < 3; ++i) {
     if ((m_grid[i][0] == m_grid[i][1] && m_grid[i][1] == m_grid[i][2] &&
