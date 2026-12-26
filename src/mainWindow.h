@@ -1,4 +1,5 @@
 #ifndef MAINWINDOW_H
+#include "engine.h"
 #include <gtkmm/box.h>
 #include <gtkmm/button.h>
 #include <gtkmm/grid.h>
@@ -18,7 +19,7 @@ private:
   Gtk::Label m_lbl_info;
   Gtk::Button m_btn_back;
   Gtk::Box m_play_screen;
-  std::string m_cur{};
+  Game m_game;
 
   void setupMenuScreen();
   void setupPlayScreen();
@@ -26,11 +27,7 @@ private:
 
   void on_quit();
   void on_play();
-  void on_clicked_tile(Gtk::Button &btn);
-
-  bool checkWin();
-  bool checkDraw();
-  void switchCur();
+  void on_clicked_tile(int y, int x);
 
 public:
   MainWindow();

@@ -5,7 +5,7 @@
 
 MainWindow::MainWindow()
     : m_lbl_title("Tic Tac Toe"), m_btn_play("Play"), m_btn_quit("Quit"),
-      m_menu_screen{Gtk::Orientation::VERTICAL, 4}, m_cur{"X"} {
+      m_menu_screen{Gtk::Orientation::VERTICAL, 4} {
 
   setupMenuScreen();
   setupPlayScreen();
@@ -38,7 +38,7 @@ void MainWindow::setupGrid() {
       m_grid.attach(m_tiles[i][j], j, i);
       m_tiles[i][j].set_size_request(80, 80);
       m_tiles[i][j].signal_clicked().connect(
-          [this, i, j]() { on_clicked_tile(m_tiles[i][j]); });
+          [this, i, j]() { on_clicked_tile(i, j); });
     }
   }
 }
@@ -47,64 +47,12 @@ void MainWindow::on_quit() { close(); }
 
 void MainWindow::on_play() { m_stack.set_visible_child("play"); }
 
-void MainWindow::on_clicked_tile(Gtk::Button &btn) {
-  if (btn.get_label() == "O" || btn.get_label() == "X")
-    return;
-  btn.set_label(m_cur);
-  if (checkWin()) {
-    m_lbl_info.set_text(m_cur + " Won!");
-    return;
-  }
-  if (checkDraw()) {
+void MainWindow::on_clicked_tile(int y, int x) {
+  m_game.setMove(y, x);
+  m_tiles[y][x].set_label(std::string{m_game.getLastMoveChar()});
+  if (m_game.checkWin()) {
+    m_lbl_info.set_text(std::string{m_game.getLastMoveChar()} + " Won!");
+  } else if (m_game.checkDraw()) {
     m_lbl_info.set_text("Draw!");
-    return;
   }
-  switchCur();
-}
-
-void MainWindow::switchCur() {
-  if (m_cur == "X") {
-    m_cur = "O";
-    return;
-  }
-  m_cur = "X";
-  return;
-}
-
-bool MainWindow::checkWin() {
-  for (int i{}; i < 3; ++i) {
-    if (m_tiles[i][0].get_label() == m_tiles[i][1].get_label() &&
-        m_tiles[i][1].get_label() == m_tiles[i][2].get_label() &&
-        (m_tiles[i][1].get_label() == "X" ||
-         m_tiles[i][1].get_label() == "O")) {
-      return true;
-    }
-    if (m_tiles[0][i].get_label() == m_tiles[1][i].get_label() &&
-        m_tiles[1][i].get_label() == m_tiles[2][i].get_label() &&
-        (m_tiles[1][i].get_label() == "X" ||
-         m_tiles[1][i].get_label() == "O")) {
-      return true;
-    }
-  }
-  if (m_tiles[0][0].get_label() == m_tiles[1][1].get_label() &&
-      m_tiles[1][1].get_label() == m_tiles[2][2].get_label() &&
-      (m_tiles[1][1].get_label() == "X" || m_tiles[1][1].get_label() == "O")) {
-    return true;
-  }
-  if (m_tiles[2][0].get_label() == m_tiles[1][1].get_label() &&
-      m_tiles[1][1].get_label() == m_tiles[0][2].get_label() &&
-      (m_tiles[1][1].get_label() == "X" || m_tiles[1][1].get_label() == "O")) {
-    return true;
-  }
-  return false;
-}
-
-bool MainWindow::checkDraw() {
-  for (int i{}; i < 3; ++i) {
-    for (int j{}; j < 3; ++j) {
-      if (m_tiles[i][j].get_label() != "O" || m_tiles[i][j].get_label() != "X")
-        return false;
-    }
-  }
-  return true;
 }
