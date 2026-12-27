@@ -42,7 +42,6 @@ jobs:
             libgdk-pixbuf-2.0-dev \
             adwaita-icon-theme \
             desktop-file-utils \
-            libfuse2 \
             python3-pil \
             xvfb
 
