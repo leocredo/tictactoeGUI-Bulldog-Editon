@@ -1,0 +1,187 @@
+name: Linux portable release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: GitHub release to attach the Linux build to
+        required: true
+        default: v1.0.0
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container:
+      image: debian:bookworm
+    steps:
+      - name: Install Git for checkout
+        run: |
+          apt-get update
+          apt-get install -y git
+
+      - uses: actions/checkout@v4
+
+      - name: Install build and packaging dependencies
+        run: |
+          apt-get update
+          apt-get install -y \
+            build-essential \
+            ca-certificates \
+            curl \
+            file \
+            gh \
+            libfuse2 \
+            meson \
+            ninja-build \
+            patchelf \
+            pkg-config \
+            libgtkmm-4.0-dev \
+            libgdk-pixbuf-2.0-dev \
+            adwaita-icon-theme \
+            desktop-file-utils \
+            libfuse2 \
+            python3-pil \
+            xvfb
+
+      - name: Build and test
+        run: |
+          meson setup build src --buildtype=release
+          meson compile -C build
+          meson test -C build --print-errorlogs
+
+      - name: Create AppImage and portable archive
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+        run: |
+          set -euxo pipefail
+          appdir="$GITHUB_WORKSPACE/AppDir"
+          mkdir -p \
+            "$appdir/usr/bin" \
+            "$appdir/usr/share/applications" \
+            "$appdir/usr/share/icons/hicolor/256x256/apps" \
+            "$appdir/usr/share/doc/tictactoeGUI"
+          install -m 755 build/src/tictactoeGUI "$appdir/usr/bin/tictactoeGUI"
+
+          python3 - <<'PY'
+          from PIL import Image
+
+          image = Image.open("assets/bulldog-logo.jpg").convert("RGBA")
+          image.resize((256, 256), Image.Resampling.LANCZOS).save(
+              "AppDir/usr/share/icons/hicolor/256x256/apps/tictactoe-bulldog.png"
+          )
+          PY
+
+          cat > "$appdir/usr/share/applications/tictactoe-bulldog.desktop" <<'EOF'
+          [Desktop Entry]
+          Type=Application
+          Name=Tic-Tac-Toe Bulldog Edition
+          Exec=tictactoeGUI
+          Icon=tictactoe-bulldog
+          Categories=Game;BoardGame;
+          Terminal=false
+          EOF
+          desktop-file-validate "$appdir/usr/share/applications/tictactoe-bulldog.desktop"
+
+          mkdir -p "$appdir/usr/share/glib-2.0"
+          cp -a /usr/share/glib-2.0/schemas "$appdir/usr/share/glib-2.0/"
+          for data_dir in gtk-4.0 icons/Adwaita icons/hicolor themes; do
+            if [ -d "/usr/share/$data_dir" ]; then
+              mkdir -p "$appdir/usr/share/$(dirname "$data_dir")"
+              cp -a "/usr/share/$data_dir" "$appdir/usr/share/$data_dir"
+            fi
+          done
+
+          pixbuf_dir=/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0
+          if [ -d "$pixbuf_dir" ]; then
+            mkdir -p "$appdir/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0"
+            cp -a "$pixbuf_dir" "$appdir/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/"
+          fi
+
+          cat > "$appdir/AppRun" <<'EOF'
+          #!/bin/sh
+          HERE="$(dirname "$(readlink -f "$0")")"
+          export LD_LIBRARY_PATH="$HERE/usr/lib:$HERE/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          export XDG_DATA_DIRS="$HERE/usr/share${XDG_DATA_DIRS:+:$XDG_DATA_DIRS}"
+          export GTK_DATA_PREFIX="$HERE/usr"
+          export GTK_EXE_PREFIX="$HERE/usr"
+          export GSETTINGS_SCHEMA_DIR="$HERE/usr/share/glib-2.0/schemas"
+          pixbuf_dir="$HERE/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0"
+          if [ -f "$pixbuf_dir/loaders.cache" ]; then
+            cache_file="$(mktemp)"
+            sed "s|/usr/lib/|$HERE/usr/lib/|g" "$pixbuf_dir/loaders.cache" > "$cache_file"
+            export GDK_PIXBUF_MODULE_FILE="$cache_file"
+            export GDK_PIXBUF_MODULEDIR="$pixbuf_dir/loaders"
+          fi
+          exec "$HERE/usr/bin/tictactoeGUI" "$@"
+          EOF
+          chmod 755 "$appdir/AppRun"
+
+          cat > "$appdir/usr/share/doc/tictactoeGUI/THIRD-PARTY-LICENSES.txt" <<'EOF'
+          This application bundles GTK 4, gtkmm 4, and their runtime dependencies.
+          Their license notices are provided by the corresponding Ubuntu packages.
+          The application source is available at:
+          https://github.com/leocredo/tictactoeGUI-Bulldog-Editon
+          EOF
+          for copyright_file in \
+            /usr/share/doc/libgtkmm-4.0-0/copyright \
+            /usr/share/doc/libgtk-4-1/copyright \
+            /usr/share/doc/libglib2.0-0/copyright \
+            /usr/share/doc/libgdk-pixbuf-2.0-0/copyright; do
+            if [ -f "$copyright_file" ]; then
+              cp "$copyright_file" "$appdir/usr/share/doc/tictactoeGUI/$(basename "$(dirname "$copyright_file")").copyright"
+            fi
+          done
+
+          curl -fL --retry 3 \
+            https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage \
+            -o linuxdeploy-x86_64.AppImage
+          echo "36afdc02a991409fc418c110ecc23b1d0e89b792b437551d64a165c585efb0a1  linuxdeploy-x86_64.AppImage" | sha256sum --check
+          chmod 755 linuxdeploy-x86_64.AppImage
+
+          deploy_args=(
+            --appdir "$appdir"
+            --executable "$appdir/usr/bin/tictactoeGUI"
+            --desktop-file "$appdir/usr/share/applications/tictactoe-bulldog.desktop"
+            --icon-file "$appdir/usr/share/icons/hicolor/256x256/apps/tictactoe-bulldog.png"
+          )
+          for loader in "$appdir"/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders/*.so; do
+            if [ -f "$loader" ]; then
+              deploy_args+=(--library "$loader")
+            fi
+          done
+          APPIMAGE_EXTRACT_AND_RUN=1 ./linuxdeploy-x86_64.AppImage \
+            "${deploy_args[@]}" \
+            --output appimage
+
+          appimage="$(find . -maxdepth 1 -type f -name '*.AppImage' ! -name 'linuxdeploy-x86_64.AppImage' -print -quit)"
+          test -n "$appimage"
+          mv "$appimage" TicTacToe-Bulldog-v1.0.0-x86_64.AppImage
+
+          set +e
+          timeout --signal=TERM --kill-after=2s 10s \
+            xvfb-run -a env APPIMAGE_EXTRACT_AND_RUN=1 \
+            ./TicTacToe-Bulldog-v1.0.0-x86_64.AppImage
+          app_status=$?
+          set -e
+          if [ "$app_status" -ne 124 ]; then
+            echo "AppImage smoke test failed with status $app_status"
+            exit "$app_status"
+          fi
+
+          mv "$appdir" TicTacToe-Bulldog-v1.0.0-linux-x86_64
+          tar -czf TicTacToe-Bulldog-v1.0.0-linux-x86_64.tar.gz \
+            TicTacToe-Bulldog-v1.0.0-linux-x86_64
+
+      - name: Upload Linux builds to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release upload "$RELEASE_TAG" \
+            TicTacToe-Bulldog-v1.0.0-x86_64.AppImage \
+            TicTacToe-Bulldog-v1.0.0-linux-x86_64.tar.gz \
+            --repo "$GITHUB_REPOSITORY" \
+            --clobber

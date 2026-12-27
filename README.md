@@ -13,5 +13,10 @@ scritta in C++ con gtkmm 4.
 - A fine partita puoi rigiocare o tornare al menu
 - Interfaccia moderna e adattabile a schermi piccoli
 
+## Download
+Le versioni precompilate sono nella [release GitHub](https://github.com/leocredo/tictactoeGUI-Bulldog-Editon/releases/tag/v1.0.0):
+- Windows x64: [ZIP portatile](https://github.com/leocredo/tictactoeGUI-Bulldog-Editon/releases/download/v1.0.0/TicTacToe-Bulldog-v1.0.0-windows-x64.zip)
+- Linux x86_64: AppImage o archivio portatile, senza installazione di GTK (glibc 2.36 o superiore)
+
 ## Crediti
 Fork di [Pogdie/tictactoeGUI](https://github.com/Pogdie/tictactoeGUI).
