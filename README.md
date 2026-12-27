@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/bulldog-logo.jpg" alt="Logo di Bulldog Edition" width="240">
+  <img src="assets/icona.png" alt="Icona di Bulldog Edition" width="240">
 </p>
 
 # Tic Tac Toe — Bulldog Edition 🐶
