@@ -8,12 +8,12 @@ MainWindow::MainWindow()
     : m_lbl_title("Tic Tac Toe"),
       m_lbl_subtitle("Sfida un amico sullo stesso dispositivo"),
       m_btn_play("Gioca"), m_btn_quit("Esci"),
-      m_menu_screen{Gtk::Orientation::VERTICAL, 14},
+      m_menu_screen{Gtk::Orientation::VERTICAL, 16},
       m_btn_back("Menu"), m_btn_again("Gioca ancora"),
-      m_play_screen{Gtk::Orientation::VERTICAL, 18} {
+      m_play_screen{Gtk::Orientation::VERTICAL, 20} {
   setupStyles();
   set_title("Tic Tac Toe - Bulldog Edition");
-  set_default_size(420, 650);
+  set_default_size(464, 680);
   setupMenuScreen();
   setupPlayScreen();
   m_stack.add(m_menu_screen, "menu");
@@ -28,7 +28,7 @@ void MainWindow::setupMenuScreen() {
   m_menu_screen.set_vexpand(true);
   m_menu_screen.set_halign(Gtk::Align::FILL);
   m_menu_screen.set_valign(Gtk::Align::CENTER);
-  m_menu_screen.set_margin(28);
+  m_menu_screen.set_margin(32);
   m_lbl_title.add_css_class("app-title");
   m_lbl_subtitle.add_css_class("subtitle");
   m_btn_play.add_css_class("primary");
@@ -58,16 +58,16 @@ void MainWindow::setupPlayScreen() {
   m_play_screen.append(m_btn_back);
   m_play_screen.set_halign(Gtk::Align::CENTER);
   m_play_screen.set_valign(Gtk::Align::CENTER);
-  m_play_screen.set_margin(18);
+  m_play_screen.set_margin(24);
 }
 
 void MainWindow::setupGrid() {
-  m_grid.set_row_spacing(10);
-  m_grid.set_column_spacing(10);
+  m_grid.set_row_spacing(12);
+  m_grid.set_column_spacing(12);
   for (int i{}; i < 3; ++i) {
     for (int j{}; j < 3; ++j) {
       m_grid.attach(m_tiles[i][j], j, i);
-      m_tiles[i][j].set_size_request(96, 96);
+      m_tiles[i][j].set_size_request(104, 104);
       m_tiles[i][j].set_hexpand(true);
       m_tiles[i][j].set_vexpand(true);
       m_tiles[i][j].add_css_class("tile");
@@ -80,24 +80,30 @@ void MainWindow::setupGrid() {
 void MainWindow::setupStyles() {
   auto provider = Gtk::CssProvider::create();
   provider->load_from_data(
-      "window { background: #f4efe6; }"
-      "label.app-title { color: #183153; font-size: 38px; font-weight: 800; }"
-      "label.subtitle { color: #667085; font-size: 16px; margin-bottom: 14px; }"
-      "label.status { color: #183153; font-size: 20px; font-weight: 700; min-height: 30px; }"
-      "grid.board { margin: 10px 0; }"
-      "button { border: none; border-radius: 14px; font-size: 17px; font-weight: 700;"
-      " padding: 12px 20px; box-shadow: 0 3px 10px rgba(24,49,83,0.12); transition: 160ms ease; }"
-      "button.primary { background: #e5a84b; color: #183153; }"
-      "button.primary:hover { background: #f0bd67; }"
-      "button.secondary { background: #ffffff; color: #183153; border: 1px solid #dbe3ea; }"
-      "button.tile { background: #ffffff; color: #183153; font-size: 48px;"
-      " border-radius: 18px; min-width: 96px; min-height: 96px;"
-      " border: 1px solid #dbe3ea; box-shadow: 0 5px 14px rgba(24,49,83,0.10); }"
-      "button.tile:hover { background: #fffaf0; transform: translateY(-2px); }"
-      "button.tile:active { transform: translateY(0); }"
+      "window { background-color: #f7f4ee; color: #1f1b16; }"
+      "label.app-title { color: #1f1b16; font-size: 34px; font-weight: 600; }"
+      "label.subtitle { color: #5e554a; font-size: 15px; }"
+      "label.status { color: #5e554a; font-size: 18px; font-weight: 500; min-height: 24px; }"
+      "label.status.turn-x { color: #38566a; }"
+      "label.status.turn-o { color: #92531a; }"
+      "grid.board { margin: 16px 0; }"
+      "button { border-radius: 10px; font-size: 16px; font-weight: 500;"
+      " padding: 12px 20px; transition: background-color 140ms ease-out,"
+      " color 140ms ease-out, border-color 140ms ease-out; }"
+      "button:focus-visible { outline: 2px solid #92531a; outline-offset: 2px; }"
+      "button.primary { background-color: #3b3126; color: #fdfbf7; border: 1px solid #3b3126; }"
+      "button.primary:hover { background-color: #4b3d2f; }"
+      "button.secondary { background-color: #fdfbf7; color: #1f1b16;"
+      " border: 1px solid #ddd5c9; }"
+      "button.secondary:hover { background-color: #efe9df; }"
+      "button.tile { background-color: #fdfbf7; color: #1f1b16; font-size: 48px;"
+      " font-weight: 500; border-radius: 16px; min-width: 104px; min-height: 104px;"
+      " padding: 0; border: 1px solid #e1d9cf; }"
+      "button.tile:hover { background-color: #efe9df; }"
+      "button.tile:active { background-color: #e8dfd2; }"
       "button.tile:disabled { opacity: 1; }"
-      "button.tile.mark-x { color: #d97706; }"
-      "button.tile.mark-o { color: #2463a1; }");
+      "button.tile.mark-x { color: #38566a; }"
+      "button.tile.mark-o { color: #92531a; }");
   Gtk::StyleContext::add_provider_for_display(
       get_display(), provider, 600);
 }
@@ -120,10 +126,13 @@ void MainWindow::on_clicked_tile(int y, int x) {
   m_tiles[y][x].add_css_class(mark == "X" ? "mark-x" : "mark-o");
 
   if (m_game.checkWin()) {
-    m_lbl_info.set_text(mark + " ha vinto la partita!");
+    setStatusPlayer(mark_char);
+    m_lbl_info.set_text(mark + " ha vinto la partita");
     on_finished_game();
   } else if (m_game.checkDraw()) {
-    m_lbl_info.set_text("Pareggio!");
+    m_lbl_info.remove_css_class("turn-x");
+    m_lbl_info.remove_css_class("turn-o");
+    m_lbl_info.set_text("Pareggio");
     on_finished_game();
   } else {
     updateTurnStatus();
@@ -131,7 +140,15 @@ void MainWindow::on_clicked_tile(int y, int x) {
 }
 
 void MainWindow::updateTurnStatus() {
-  m_lbl_info.set_text(std::string("Turno di ") + m_game.getCur());
+  const char player = m_game.getCur();
+  setStatusPlayer(player);
+  m_lbl_info.set_text(std::string("Turno di ") + player);
+}
+
+void MainWindow::setStatusPlayer(char player) {
+  m_lbl_info.remove_css_class("turn-x");
+  m_lbl_info.remove_css_class("turn-o");
+  m_lbl_info.add_css_class(player == 'X' ? "turn-x" : "turn-o");
 }
 
 void MainWindow::resetGame() {

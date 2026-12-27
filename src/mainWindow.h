@@ -29,6 +29,7 @@ private:
   void setupPlayScreen();
   void setupGrid();
   void setupStyles();
+  void setStatusPlayer(char player);
   void updateTurnStatus();
   void resetGame();
 
