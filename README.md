@@ -1,5 +1,9 @@
 # tictactoeGUI Bulldog Edition 🐶
 
+<p align="center">
+  <img src="assets/bulldog-logo.jpg" alt="Logo della Bulldog Edition" width="240">
+</p>
+
 La mia versione del classico gioco del tris, con interfaccia grafica,
 scritta in C++ con gtkmm 4.
 
