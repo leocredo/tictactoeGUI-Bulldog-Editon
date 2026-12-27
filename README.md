@@ -7,6 +7,7 @@ scritta in C++ con gtkmm 4.
 - Due giocatori sullo stesso computer: X contro O
 - Griglia 3×3 con menu iniziale
 - A fine partita puoi rigiocare o tornare al menu
+- Interfaccia moderna e adattabile a schermi piccoli
 
 ## Crediti
 Fork di [Pogdie/tictactoeGUI](https://github.com/Pogdie/tictactoeGUI).

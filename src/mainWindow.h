@@ -4,6 +4,7 @@
 #include <gtkmm/aspectframe.h>
 #include <gtkmm/box.h>
 #include <gtkmm/button.h>
+#include <gtkmm/cssprovider.h>
 #include <gtkmm/grid.h>
 #include <gtkmm/label.h>
 #include <gtkmm/stack.h>
@@ -13,6 +14,7 @@ class MainWindow : public Gtk::Window {
 private:
   Gtk::Stack m_stack; // menu screen
   Gtk::Label m_lbl_title;
+  Gtk::Label m_lbl_subtitle;
   Gtk::Button m_btn_play, m_btn_quit;
   Gtk::Box m_menu_screen;
 
@@ -26,6 +28,8 @@ private:
   void setupMenuScreen();
   void setupPlayScreen();
   void setupGrid();
+  void setupStyles();
+  void updateTurnStatus();
   void resetGame();
 
   void on_quit();

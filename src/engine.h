@@ -14,13 +14,13 @@ private:
 
 public:
   void switchCur();
-  void setMove(int y, int x);
-  char getCell(int y, int x);
-  char getCur();
+  bool setMove(int y, int x);
+  char getCell(int y, int x) const;
+  char getCur() const;
   Pos getLastMovePos();
   char getLastMoveChar();
-  bool checkWin();
-  bool checkDraw();
+  bool checkWin() const;
+  bool checkDraw() const;
   void reset();
 };
 #endif

@@ -9,17 +9,25 @@ void Game::switchCur() {
   }
   m_cur = 'X';
 }
-void Game::setMove(int y, int x) {
-  m_last_pos = Pos{x, y};
+bool Game::setMove(int y, int x) {
+  if (y < 0 || y >= 3 || x < 0 || x >= 3)
+    return false;
   if (m_grid[y][x] != '\0')
-    return;
+    return false;
+
+  m_last_pos = Pos{x, y};
   m_grid[y][x] = m_cur;
   switchCur();
+  return true;
 }
-char Game::getCell(int y, int x) { return m_grid[y][x]; }
+char Game::getCell(int y, int x) const {
+  if (y < 0 || y >= 3 || x < 0 || x >= 3)
+    return '\0';
+  return m_grid[y][x];
+}
 Pos Game::getLastMovePos() { return m_last_pos; }
 char Game::getLastMoveChar() { return m_grid[m_last_pos.y][m_last_pos.x]; }
-bool Game::checkWin() {
+bool Game::checkWin() const {
   for (int i{}; i < 3; ++i) {
     if ((m_grid[i][0] == m_grid[i][1] && m_grid[i][1] == m_grid[i][2] &&
          m_grid[i][1] != '\0') ||
@@ -34,7 +42,7 @@ bool Game::checkWin() {
     return true;
   return false;
 }
-bool Game::checkDraw() {
+bool Game::checkDraw() const {
   for (int i{}; i < 3; ++i) {
     for (int j{}; j < 3; ++j) {
       if (m_grid[i][j] == '\0')
@@ -43,7 +51,7 @@ bool Game::checkDraw() {
   }
   return true;
 }
-char Game::getCur() { return m_cur; }
+char Game::getCur() const { return m_cur; }
 void Game::reset() {
   m_grid = std::array<std::array<char, 3>, 3>{};
   m_cur = 'X';
