@@ -63,7 +63,7 @@ jobs:
             "$appdir/usr/share/applications" \
             "$appdir/usr/share/icons/hicolor/256x256/apps" \
             "$appdir/usr/share/doc/tictactoeGUI"
-          install -m 755 build/src/tictactoeGUI "$appdir/usr/bin/tictactoeGUI"
+          install -m 755 build/tictactoeGUI "$appdir/usr/bin/tictactoeGUI"
 
           python3 - <<'PY'
           from PIL import Image
