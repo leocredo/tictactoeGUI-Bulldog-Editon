@@ -1,17 +1,47 @@
-# tictactoeGUI Bulldog Edition 🐶
-
 <p align="center">
-  <img src="assets/bulldog-logo.jpg" alt="Logo della Bulldog Edition" width="240">
+  <img src="assets/bulldog-logo.jpg" alt="Logo di Bulldog Edition" width="240">
 </p>
 
-La mia versione del classico gioco del tris, con interfaccia grafica,
-scritta in C++ con gtkmm 4.
+# Tic Tac Toe — Bulldog Edition 🐶
 
-## Il gioco
+Una versione locale del gioco del tris con interfaccia grafica, scritta in C++ con GTKMM 4.
+
+## Funzionalità
+
 - Due giocatori sullo stesso computer: X contro O
-- Griglia 3×3 con menu iniziale
-- A fine partita puoi rigiocare o tornare al menu
-- Interfaccia moderna e adattabile a schermi piccoli
+- Griglia 3×3 con un menu iniziale
+- Rilevamento automatico di vittorie e pareggi
+- Possibilità di rigiocare o tornare al menu
+- Interfaccia responsive con stile personalizzato
+
+## Requisiti
+
+- Compilatore C++
+- [Meson](https://mesonbuild.com/)
+- [Ninja](https://ninja-build.org/)
+- GTKMM 4
+
+Su Ubuntu o Debian:
+
+```bash
+sudo apt install g++ meson ninja-build libgtkmm-4.0-dev
+```
+
+## Compilazione ed avvio
+
+```bash
+cd src
+meson setup build
+meson compile -C build
+./build/tictactoeGUI
+```
+
+## Test
+
+```bash
+cd src
+meson test -C build
+```
 
 ## Download
 Le versioni precompilate sono nella [release GitHub](https://github.com/leocredo/tictactoeGUI-Bulldog-Editon/releases/tag/v1.0.0):
@@ -19,4 +49,5 @@ Le versioni precompilate sono nella [release GitHub](https://github.com/leocredo
 - Linux x86_64: AppImage o archivio portatile, senza installazione di GTK (glibc 2.36 o superiore)
 
 ## Crediti
+
 Fork di [Pogdie/tictactoeGUI](https://github.com/Pogdie/tictactoeGUI).
