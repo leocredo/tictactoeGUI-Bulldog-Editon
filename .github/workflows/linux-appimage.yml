@@ -52,6 +52,7 @@ jobs:
           meson test -C build --print-errorlogs
 
       - name: Create AppImage and portable archive
+        shell: bash
         env:
           APPIMAGE_EXTRACT_AND_RUN: "1"
         run: |
