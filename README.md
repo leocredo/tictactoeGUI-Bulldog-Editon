@@ -44,9 +44,9 @@ meson test -C build
 ```
 
 ## Download
-Le versioni precompilate sono nella [release GitHub](https://github.com/leocredo/tictactoeGUI-Bulldog-Editon/releases/tag/v1.0.0):
-- Windows x64: [ZIP portatile](https://github.com/leocredo/tictactoeGUI-Bulldog-Editon/releases/download/v1.0.0/TicTacToe-Bulldog-v1.0.0-windows-x64.zip)
-- Linux x86_64 (glibc 2.36 o superiore): [AppImage](https://github.com/leocredo/tictactoeGUI-Bulldog-Editon/releases/download/v1.0.0/TicTacToe-Bulldog-v1.0.0-x86_64.AppImage) o [archivio portatile](https://github.com/leocredo/tictactoeGUI-Bulldog-Editon/releases/download/v1.0.0/TicTacToe-Bulldog-v1.0.0-linux-x86_64.tar.gz), senza installazione di GTK
+Le versioni precompilate sono nella [release GitHub](https://github.com/leocredo/tictactoeGUI-Bulldog-Editon/releases/tag/v1.1.0):
+- Windows x64: [ZIP portatile](https://github.com/leocredo/tictactoeGUI-Bulldog-Editon/releases/download/v1.1.0/TicTacToe-Bulldog-v1.1.0-windows-x64.zip)
+- Linux x86_64 (glibc 2.36 o superiore): [AppImage](https://github.com/leocredo/tictactoeGUI-Bulldog-Editon/releases/download/v1.1.0/TicTacToe-Bulldog-v1.1.0-x86_64.AppImage) o [archivio portatile](https://github.com/leocredo/tictactoeGUI-Bulldog-Editon/releases/download/v1.1.0/TicTacToe-Bulldog-v1.1.0-linux-x86_64.tar.gz), senza installazione di GTK
 
 ## Crediti
 

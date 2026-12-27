@@ -6,7 +6,7 @@ on:
       release_tag:
         description: GitHub release to attach the Linux build to
         required: true
-        default: v1.0.0
+        default: v1.1.0
 
 permissions:
   contents: write
@@ -55,6 +55,7 @@ jobs:
         shell: bash
         env:
           APPIMAGE_EXTRACT_AND_RUN: "1"
+          RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           set -euxo pipefail
           appdir="$GITHUB_WORKSPACE/AppDir"
@@ -68,7 +69,7 @@ jobs:
           python3 - <<'PY'
           from PIL import Image
 
-          image = Image.open("assets/bulldog-logo.jpg").convert("RGBA")
+          image = Image.open("assets/icona.png").convert("RGBA")
           image.resize((256, 256), Image.Resampling.LANCZOS).save(
               "AppDir/usr/share/icons/hicolor/256x256/apps/tictactoe-bulldog.png"
           )
@@ -158,12 +159,13 @@ jobs:
 
           appimage="$(find . -maxdepth 1 -type f -name '*.AppImage' ! -name 'linuxdeploy-x86_64.AppImage' -print -quit)"
           test -n "$appimage"
-          mv "$appimage" TicTacToe-Bulldog-v1.0.0-x86_64.AppImage
+          appimage_name="TicTacToe-Bulldog-${RELEASE_TAG}-x86_64.AppImage"
+          mv "$appimage" "$appimage_name"
 
           set +e
           timeout --signal=TERM --kill-after=2s 10s \
             xvfb-run -a env APPIMAGE_EXTRACT_AND_RUN=1 \
-            ./TicTacToe-Bulldog-v1.0.0-x86_64.AppImage
+            "./$appimage_name"
           app_status=$?
           set -e
           if [ "$app_status" -ne 124 ]; then
@@ -171,9 +173,9 @@ jobs:
             exit "$app_status"
           fi
 
-          mv "$appdir" TicTacToe-Bulldog-v1.0.0-linux-x86_64
-          tar -czf TicTacToe-Bulldog-v1.0.0-linux-x86_64.tar.gz \
-            TicTacToe-Bulldog-v1.0.0-linux-x86_64
+          bundle_name="TicTacToe-Bulldog-${RELEASE_TAG}-linux-x86_64"
+          mv "$appdir" "$bundle_name"
+          tar -czf "${bundle_name}.tar.gz" "$bundle_name"
 
       - name: Upload Linux builds to the GitHub release
         env:
@@ -181,7 +183,7 @@ jobs:
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           gh release upload "$RELEASE_TAG" \
-            TicTacToe-Bulldog-v1.0.0-x86_64.AppImage \
-            TicTacToe-Bulldog-v1.0.0-linux-x86_64.tar.gz \
+            "TicTacToe-Bulldog-${RELEASE_TAG}-x86_64.AppImage" \
+            "TicTacToe-Bulldog-${RELEASE_TAG}-linux-x86_64.tar.gz" \
             --repo "$GITHUB_REPOSITORY" \
             --clobber
