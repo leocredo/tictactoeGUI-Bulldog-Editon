@@ -31,7 +31,7 @@ void MainWindow::setupMenuScreen() {
   m_menu_screen.set_margin(32);
   m_lbl_title.add_css_class("app-title");
   m_lbl_subtitle.add_css_class("subtitle");
-  m_btn_play.add_css_class("primary");
+  m_btn_play.add_css_class("start-button");
   m_btn_quit.add_css_class("secondary");
   m_menu_screen.append(m_lbl_title);
   m_menu_screen.append(m_lbl_subtitle);
@@ -91,14 +91,20 @@ void MainWindow::setupStyles() {
       " padding: 12px 20px; transition: background-color 140ms ease-out,"
       " color 140ms ease-out, border-color 140ms ease-out; }"
       "button:focus-visible { outline: 2px solid #92531a; outline-offset: 2px; }"
-      "button.primary { background-color: #3b3126; color: #fdfbf7; border: 1px solid #3b3126; }"
-      "button.primary:hover { background-color: #4b3d2f; }"
+      "button.start-button { background-color: #d79a3b; background-image: none;"
+      " color: #261b11; border: 1px solid #a96d27; box-shadow: none;"
+      " min-height: 48px; font-weight: 600; }"
+      "button.start-button label { color: #261b11; }"
+      "button.start-button:hover { background-color: #e4ab53; }"
+      "button.start-button:active { background-color: #c7872e; }"
       "button.secondary { background-color: #fdfbf7; color: #1f1b16;"
+      " background-image: none; box-shadow: none; min-height: 48px;"
       " border: 1px solid #ddd5c9; }"
       "button.secondary:hover { background-color: #efe9df; }"
       "button.tile { background-color: #fdfbf7; color: #1f1b16; font-size: 48px;"
       " font-weight: 500; border-radius: 16px; min-width: 104px; min-height: 104px;"
-      " padding: 0; border: 1px solid #e1d9cf; }"
+      " background-image: none; box-shadow: none; padding: 0;"
+      " border: 1px solid #e1d9cf; }"
       "button.tile:hover { background-color: #efe9df; }"
       "button.tile:active { background-color: #e8dfd2; }"
       "button.tile:disabled { opacity: 1; }"

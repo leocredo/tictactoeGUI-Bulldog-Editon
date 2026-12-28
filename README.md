@@ -44,9 +44,10 @@ meson test -C build
 ```
 
 ## Download
-Le versioni precompilate sono nella [release GitHub](https://github.com/leocredo/tictactoeGUI-Bulldog-Editon/releases/tag/v1.1.0):
-- Windows x64: [ZIP portatile](https://github.com/leocredo/tictactoeGUI-Bulldog-Editon/releases/download/v1.1.0/TicTacToe-Bulldog-v1.1.0-windows-x64.zip)
-- Linux x86_64 (glibc 2.36 o superiore): [AppImage](https://github.com/leocredo/tictactoeGUI-Bulldog-Editon/releases/download/v1.1.0/TicTacToe-Bulldog-v1.1.0-x86_64.AppImage) o [archivio portatile](https://github.com/leocredo/tictactoeGUI-Bulldog-Editon/releases/download/v1.1.0/TicTacToe-Bulldog-v1.1.0-linux-x86_64.tar.gz), senza installazione di GTK
+Scegli il pacchetto per il tuo sistema nella [release v1.1.1](https://github.com/leocredo/tictactoeGUI-Bulldog-Editon/releases/tag/v1.1.1). Non serve scaricare i file **Source code**: sono solo per chi vuole compilare il progetto.
+
+- **Windows 10/11 x64** — [Scarica il pacchetto ZIP](https://github.com/leocredo/tictactoeGUI-Bulldog-Editon/releases/download/v1.1.1/TicTacToe-Bulldog-v1.1.1-windows-x64.zip), estrailo e avvia `Start.bat`. GTK e MSYS2 sono inclusi.
+- **Linux x86_64** — [Scarica l'AppImage](https://github.com/leocredo/tictactoeGUI-Bulldog-Editon/releases/download/v1.1.1/TicTacToe-Bulldog-v1.1.1-x86_64.AppImage) (glibc 2.36 o superiore). Se il sistema non supporta FUSE, usa l'[archivio portatile](https://github.com/leocredo/tictactoeGUI-Bulldog-Editon/releases/download/v1.1.1/TicTacToe-Bulldog-v1.1.1-linux-x86_64.tar.gz) ed esegui `AppRun`.
 
 ## Crediti
 

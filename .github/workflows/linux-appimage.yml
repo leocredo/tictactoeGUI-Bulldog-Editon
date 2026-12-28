@@ -6,7 +6,7 @@ on:
       release_tag:
         description: GitHub release to attach the Linux build to
         required: true
-        default: v1.1.0
+        default: v1.1.1
 
 permissions:
   contents: write
